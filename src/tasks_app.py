@@ -1,6 +1,8 @@
 import argparse
 import json
+import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from models import Task, calcular_indicador, validar_data_limit
@@ -24,6 +26,13 @@ def desar_tasques(tasques: list[Task]) -> None:
         json.dumps(dades, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+
+
+def obtenir_avui():
+    valor = os.environ.get("TASKS_APP_AVUI")
+    if valor:
+        return datetime.strptime(valor, "%Y-%m-%d").date()
+    return None
 
 
 def afegir_tasca(titol: str, assignatura: str,
@@ -124,12 +133,13 @@ def main() -> None:
         if not tasques:
             print("Registre de tasques buit.")
         else:
+            avui = obtenir_avui()
             for tasca in tasques:
                 linia = (
                     f"[{tasca.id}] {tasca.titol} ({tasca.assignatura})"
                     f" - estat: {tasca.estat}"
                 )
-                indicador = calcular_indicador(tasca)
+                indicador = calcular_indicador(tasca, avui)
                 if indicador:
                     linia += f" - {indicador}"
                 print(linia)

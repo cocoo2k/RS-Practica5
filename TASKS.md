@@ -50,7 +50,7 @@ Objectiu: Afegir dates límit opcionals, permetre modificar i completar tasques,
 
 - [x] Tasca 2.10: Crear tests de modificació i compleció de tasques, incloent-hi els casos d'error i la modificació amb data límit invàlida. (Escenaris GS-10, GS-11, GS-12, GS-13, GS-14, GS-15, GS-16, GS-17 i GS-25)
 
-- [ ] Tasca 2.11: Crear tests dels indicadors de caducitat i urgència fixant la data actual per garantir la reproducibilitat, incloent-hi els casos frontera de 0, 6 i 7 dies. (Requisits RF-17; escenaris GS-18, GS-19, GS-20, GS-21, GS-22, GS-23 i GS-24)
+- [x] Tasca 2.11: Crear tests dels indicadors de caducitat i urgència fixant la data actual per garantir la reproducibilitat, incloent-hi els casos frontera de 0, 6 i 7 dies. (Requisits RF-17; escenaris GS-18, GS-19, GS-20, GS-21, GS-22, GS-23 i GS-24)
 
 - [ ] Tasca 2.12: Validar l'execució amb OpenCode i verificar que tots els tests passen (`python3 -m pytest test`), revisant la cobertura dels requisits i escenaris del Sprint 2. (Requisits RF-05 a RF-17; escenaris GS-04 a GS-25)
 

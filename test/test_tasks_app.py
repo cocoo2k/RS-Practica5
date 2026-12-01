@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -7,14 +8,18 @@ RUTA_SCRIPT = Path(__file__).resolve().parent.parent / "src" / "tasks_app.py"
 
 
 def executar_cli(
-    directori: Path, *arguments: str
+    directori: Path, *arguments: str, env_extra: dict | None = None
 ) -> subprocess.CompletedProcess:
+    entorn = os.environ.copy()
+    if env_extra:
+        entorn.update(env_extra)
     resultat = subprocess.run(
         [sys.executable, str(RUTA_SCRIPT), *arguments],
         cwd=directori,
         capture_output=True,
         text=True,
         encoding="utf-8",
+        env=entorn,
     )
     assert resultat.returncode == 0, resultat.stderr
     return resultat
@@ -345,3 +350,89 @@ def test_gs25_error_data_limit_invalida_edit(tmp_path: Path) -> None:
 
     assert resultat.stdout == "Data límit invàlida: 2026-02-30.\n"
     assert llegir_registres(tmp_path) == original
+
+
+def test_gs18_caducada(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": "2026-03-09",
+    }])
+
+    resultat = executar_cli(tmp_path, "list", env_extra={"TASKS_APP_AVUI": "2026-03-10"})
+
+    assert resultat.stdout == "[1] Pràctica 1 (RS) - estat: pendent - CADUCADA\n"
+
+
+def test_gs19_urgent_avui(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": "2026-03-10",
+    }])
+
+    resultat = executar_cli(tmp_path, "list", env_extra={"TASKS_APP_AVUI": "2026-03-10"})
+
+    assert resultat.stdout == "[1] Pràctica 1 (RS) - estat: pendent - URGENT\n"
+
+
+def test_gs20_urgent_6_dies(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": "2026-03-16",
+    }])
+
+    resultat = executar_cli(tmp_path, "list", env_extra={"TASKS_APP_AVUI": "2026-03-10"})
+
+    assert resultat.stdout == "[1] Pràctica 1 (RS) - estat: pendent - URGENT\n"
+
+
+def test_gs21_sense_indicador_7_dies(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": "2026-03-17",
+    }])
+
+    resultat = executar_cli(tmp_path, "list", env_extra={"TASKS_APP_AVUI": "2026-03-10"})
+
+    assert resultat.stdout == "[1] Pràctica 1 (RS) - estat: pendent\n"
+
+
+def test_gs22_sense_indicador_completada_passada(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "completada", "data_limit": "2026-03-01",
+    }])
+
+    resultat = executar_cli(tmp_path, "list", env_extra={"TASKS_APP_AVUI": "2026-03-10"})
+
+    assert resultat.stdout == "[1] Pràctica 1 (RS) - estat: completada\n"
+
+
+def test_gs23_sense_indicador_sense_data_limit(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": None,
+    }])
+
+    resultat = executar_cli(tmp_path, "list", env_extra={"TASKS_APP_AVUI": "2026-03-10"})
+
+    assert resultat.stdout == "[1] Pràctica 1 (RS) - estat: pendent\n"
+
+
+def test_gs24_llistat_combinat(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS", "estat": "pendent", "data_limit": "2026-03-09"},
+        {"id": 2, "titol": "Pràctica 2", "assignatura": "SO", "estat": "pendent", "data_limit": "2026-03-16"},
+        {"id": 3, "titol": "Pràctica 3", "assignatura": "BD", "estat": "pendent", "data_limit": "2026-03-17"},
+        {"id": 4, "titol": "Treball final", "assignatura": "XARXES", "estat": "completada", "data_limit": "2026-03-01"},
+        {"id": 5, "titol": "Lectura", "assignatura": "ED", "estat": "pendent", "data_limit": None},
+    ])
+
+    resultat = executar_cli(tmp_path, "list", env_extra={"TASKS_APP_AVUI": "2026-03-10"})
+
+    assert resultat.stdout == (
+        "[1] Pràctica 1 (RS) - estat: pendent - CADUCADA\n"
+        "[2] Pràctica 2 (SO) - estat: pendent - URGENT\n"
+        "[3] Pràctica 3 (BD) - estat: pendent\n"
+        "[4] Treball final (XARXES) - estat: completada\n"
+        "[5] Lectura (ED) - estat: pendent\n"
+    )
