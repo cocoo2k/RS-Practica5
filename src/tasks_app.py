@@ -5,7 +5,12 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from models import Task, calcular_indicador, validar_data_limit
+from models import (
+    Task,
+    calcular_indicador,
+    calcular_resum,
+    validar_data_limit,
+)
 
 RUTA_DADES = Path("data") / "tasks.json"
 
@@ -60,8 +65,12 @@ def main() -> None:
     afegir.add_argument(
         "--deadline", required=False, help="Data límit (YYYY-MM-DD)."
     )
-    subcomandes.add_parser(
+    llistar = subcomandes.add_parser(
         "list", help="Mostra totes les tasques registrades."
+    )
+    llistar.add_argument(
+        "--summary", action="store_true",
+        help="Mostra el resum de comptadors de les tasques."
     )
     editar = subcomandes.add_parser("edit", help="Modifica una tasca existent.")
     editar.add_argument("--id", required=True, type=int, help="ID de la tasca.")
@@ -132,7 +141,15 @@ def main() -> None:
         print(f"Tasca [ID: {tasca.id}] marcada com a completada")
     else:
         tasques = carregar_tasques()
-        if not tasques:
+        if arguments.summary:
+            avui = obtenir_avui()
+            resum = calcular_resum(tasques, avui)
+            print(f"Total: {resum['total']}")
+            print(f"Pendents: {resum['pendents']}")
+            print(f"Completades: {resum['completades']}")
+            print(f"Caducades: {resum['caducades']}")
+            print(f"Urgents: {resum['urgents']}")
+        elif not tasques:
             print("Registre de tasques buit.")
         else:
             avui = obtenir_avui()
