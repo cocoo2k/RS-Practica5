@@ -49,7 +49,7 @@ classDiagram
 ## 5. Criteris d’acceptació i proves (Gherkin scenarios)
 - GS-01: Creació correcta d'una tasca
   Atès que la base de dades JSON no conté encara tasques
-  quan l’estudiant executa `python src/tasks_app.py add --title 'Pràctica 1' --subject 'RS'
+  quan l’estudiant executa `python src/tasks_app.py add --title 'Pràctica 1' --subject 'RS'`
   aleshores el sistema confirma `Tasca [ID: 1] creada amb èxit`
   i la tasca queda registrada al fitxer `data/tasks.json`.
 
