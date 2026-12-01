@@ -36,7 +36,7 @@ Objectiu: Afegir dates límit opcionals, permetre modificar i completar tasques,
 
 - [x] Tasca 2.3: Afegir l'opció opcional `--deadline` al comandament `add`, desant `data_limit` o `null` segons correspongui. (Requisits RF-05 i RF-06; escenaris GS-04 i GS-05)
 
-- [ ] Tasca 2.4: Implementar el comandament `edit --id` per modificar títol, assignatura, data límit i estat, conservant els camps no indicats. (Requisits RF-07; escenaris GS-10, GS-11, GS-12 i GS-25)
+- [/] Tasca 2.4: Implementar el comandament `edit --id` per modificar títol, assignatura, data límit i estat, conservant els camps no indicats. (Requisits RF-07; escenaris GS-10, GS-11, GS-12 i GS-25)
 
 - [ ] Tasca 2.5: Afegir les validacions d'error del comandament `edit`: estat invàlid, cap camp a modificar i ID inexistent. (Requisits RF-08, RF-10 i RF-11; escenaris GS-14, GS-16 i GS-17)
 

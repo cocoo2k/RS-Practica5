@@ -52,6 +52,12 @@ def main() -> None:
     subcomandes.add_parser(
         "list", help="Mostra totes les tasques registrades."
     )
+    editar = subcomandes.add_parser("edit", help="Modifica una tasca existent.")
+    editar.add_argument("--id", required=True, type=int, help="ID de la tasca.")
+    editar.add_argument("--title", required=False, help="Nou títol.")
+    editar.add_argument("--subject", required=False, help="Nova assignatura.")
+    editar.add_argument("--deadline", required=False, help="Nova data límit.")
+    editar.add_argument("--state", required=False, help="Nou estat.")
     arguments = analitzador.parse_args()
 
     if arguments.comanda == "add":
@@ -64,6 +70,28 @@ def main() -> None:
                 sys.exit(1)
         tasca = afegir_tasca(arguments.title, arguments.subject, data_limit)
         print(f"Tasca [ID: {tasca.id}] creada amb èxit")
+    elif arguments.comanda == "edit":
+        tasques = carregar_tasques()
+        tasca = next((t for t in tasques if t.id == arguments.id), None)
+        if tasca is None:
+            print(f"Tasca [ID: {arguments.id}] no trobada.")
+            sys.exit(1)
+
+        if arguments.title is not None:
+            tasca.titol = arguments.title
+        if arguments.subject is not None:
+            tasca.assignatura = arguments.subject
+        if arguments.deadline is not None:
+            try:
+                tasca.data_limit = validar_data_limit(arguments.deadline)
+            except ValueError as exc:
+                print(str(exc))
+                sys.exit(1)
+        if arguments.state is not None:
+            tasca.estat = arguments.state
+
+        desar_tasques(tasques)
+        print(f"Tasca [ID: {tasca.id}] modificada amb èxit")
     else:
         tasques = carregar_tasques()
         if not tasques:
