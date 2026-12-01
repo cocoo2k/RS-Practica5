@@ -40,7 +40,7 @@ Objectiu: Afegir dates límit opcionals, permetre modificar i completar tasques,
 
 - [x] Tasca 2.5: Afegir les validacions d'error del comandament `edit`: estat invàlid, cap camp a modificar i ID inexistent. (Requisits RF-08, RF-10 i RF-11; escenaris GS-14, GS-16 i GS-17)
 
-- [ ] Tasca 2.6: Implementar el comandament `complete --id` per marcar una tasca com a `completada`, incloent-hi l'error per ID inexistent. (Requisits RF-09 i RF-10; escenaris GS-13 i GS-15)
+- [x] Tasca 2.6: Implementar el comandament `complete --id` per marcar una tasca com a `completada`, incloent-hi l'error per ID inexistent. (Requisits RF-09 i RF-10; escenaris GS-13 i GS-15)
 
 - [ ] Tasca 2.7: Implementar la lògica de càlcul d'indicadors temporals `CADUCADA` i `URGENT` a partir de la data actual del sistema (fixable per als tests), l'estat i la data límit. (Requisits RF-12, RF-13, RF-14 i RF-17)
 

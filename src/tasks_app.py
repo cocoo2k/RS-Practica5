@@ -58,6 +58,10 @@ def main() -> None:
     editar.add_argument("--subject", required=False, help="Nova assignatura.")
     editar.add_argument("--deadline", required=False, help="Nova data límit.")
     editar.add_argument("--state", required=False, help="Nou estat.")
+    completar = subcomandes.add_parser(
+        "complete", help="Marca una tasca com a completada."
+    )
+    completar.add_argument("--id", required=True, type=int, help="ID de la tasca.")
     arguments = analitzador.parse_args()
 
     if arguments.comanda == "add":
@@ -106,6 +110,15 @@ def main() -> None:
 
         desar_tasques(tasques)
         print(f"Tasca [ID: {tasca.id}] modificada amb èxit")
+    elif arguments.comanda == "complete":
+        tasques = carregar_tasques()
+        tasca = next((t for t in tasques if t.id == arguments.id), None)
+        if tasca is None:
+            print(f"Tasca [ID: {arguments.id}] no trobada.")
+            sys.exit(1)
+        tasca.estat = "completada"
+        desar_tasques(tasques)
+        print(f"Tasca [ID: {tasca.id}] marcada com a completada")
     else:
         tasques = carregar_tasques()
         if not tasques:
