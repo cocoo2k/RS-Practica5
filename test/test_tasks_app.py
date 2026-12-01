@@ -215,3 +215,133 @@ def test_rf16_carrega_tasques_antigues_sense_data_limit(tmp_path: Path) -> None:
             "estat": "pendent",
         }
     ]
+
+
+def escriure_registres(directori: Path, registres: list[dict]) -> None:
+    fitxer = directori / "data" / "tasks.json"
+    fitxer.parent.mkdir(parents=True, exist_ok=True)
+    fitxer.write_text(json.dumps(registres, ensure_ascii=False), encoding="utf-8")
+
+
+def test_gs10_modificacio_titol_assignatura(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": "2026-03-20",
+    }])
+
+    resultat = executar_cli(
+        tmp_path, "edit", "--id", "1", "--title", "Pràctica 1 bis",
+        "--subject", "SO",
+    )
+
+    assert resultat.stdout == "Tasca [ID: 1] modificada amb èxit\n"
+    assert llegir_registres(tmp_path) == [{
+        "id": 1, "titol": "Pràctica 1 bis", "assignatura": "SO",
+        "estat": "pendent", "data_limit": "2026-03-20",
+    }]
+
+
+def test_gs11_modificacio_data_limit(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": "2026-03-20",
+    }])
+
+    resultat = executar_cli(
+        tmp_path, "edit", "--id", "1", "--deadline", "2026-04-15",
+    )
+
+    assert resultat.stdout == "Tasca [ID: 1] modificada amb èxit\n"
+    assert llegir_registres(tmp_path) == [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": "2026-04-15",
+    }]
+
+
+def test_gs12_modificacio_estat(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": "2026-03-20",
+    }])
+
+    resultat = executar_cli(tmp_path, "edit", "--id", "1", "--state", "completada")
+
+    assert resultat.stdout == "Tasca [ID: 1] modificada amb èxit\n"
+    assert llegir_registres(tmp_path) == [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "completada", "data_limit": "2026-03-20",
+    }]
+
+
+def test_gs13_marcar_completada(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [{
+        "id": 2, "titol": "Examen parcial", "assignatura": "SO",
+        "estat": "pendent", "data_limit": "2026-03-25",
+    }])
+
+    resultat = executar_cli(tmp_path, "complete", "--id", "2")
+
+    assert resultat.stdout == "Tasca [ID: 2] marcada com a completada\n"
+    assert llegir_registres(tmp_path) == [{
+        "id": 2, "titol": "Examen parcial", "assignatura": "SO",
+        "estat": "completada", "data_limit": "2026-03-25",
+    }]
+
+
+def test_gs14_error_edit_id_inexistent(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [])
+    original = json.loads((tmp_path / "data" / "tasks.json").read_text(encoding="utf-8"))
+
+    resultat = executar_cli_error(tmp_path, "edit", "--id", "99", "--title", "Nova")
+
+    assert resultat.stdout == "Tasca [ID: 99] no trobada.\n"
+    assert json.loads((tmp_path / "data" / "tasks.json").read_text(encoding="utf-8")) == original
+
+
+def test_gs15_error_complete_id_inexistent(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [])
+    original = json.loads((tmp_path / "data" / "tasks.json").read_text(encoding="utf-8"))
+
+    resultat = executar_cli_error(tmp_path, "complete", "--id", "99")
+
+    assert resultat.stdout == "Tasca [ID: 99] no trobada.\n"
+    assert json.loads((tmp_path / "data" / "tasks.json").read_text(encoding="utf-8")) == original
+
+
+def test_gs16_error_estat_invalid(tmp_path: Path) -> None:
+    original = [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": "2026-03-20",
+    }]
+    escriure_registres(tmp_path, original)
+
+    resultat = executar_cli_error(tmp_path, "edit", "--id", "1", "--state", "en_curs")
+
+    assert resultat.stdout == "Estat invàlid. Valors permesos: pendent, completada.\n"
+    assert llegir_registres(tmp_path) == original
+
+
+def test_gs17_error_edit_sense_camps(tmp_path: Path) -> None:
+    original = [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": "2026-03-20",
+    }]
+    escriure_registres(tmp_path, original)
+
+    resultat = executar_cli_error(tmp_path, "edit", "--id", "1")
+
+    assert resultat.stdout == "Cal indicar almenys un camp a modificar.\n"
+    assert llegir_registres(tmp_path) == original
+
+
+def test_gs25_error_data_limit_invalida_edit(tmp_path: Path) -> None:
+    original = [{
+        "id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+        "estat": "pendent", "data_limit": "2026-03-20",
+    }]
+    escriure_registres(tmp_path, original)
+
+    resultat = executar_cli_error(tmp_path, "edit", "--id", "1", "--deadline", "2026-02-30")
+
+    assert resultat.stdout == "Data límit invàlida: 2026-02-30.\n"
+    assert llegir_registres(tmp_path) == original
