@@ -25,6 +25,26 @@ def llegir_registres(directori: Path) -> list[dict]:
     return json.loads(fitxer.read_text(encoding="utf-8"))
 
 
+def executar_cli_error(
+    directori: Path, *arguments: str
+) -> subprocess.CompletedProcess:
+    resultat = subprocess.run(
+        [sys.executable, str(RUTA_SCRIPT), *arguments],
+        cwd=directori,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    assert resultat.returncode != 0, resultat.stdout
+    return resultat
+
+
+def assert_sense_tasques_noves(directori: Path) -> None:
+    fitxer = directori / "data" / "tasks.json"
+    if fitxer.exists():
+        assert json.loads(fitxer.read_text(encoding="utf-8")) == []
+
+
 def test_gs01_creacio_tasca(tmp_path: Path) -> None:
     resultat = executar_cli(
         tmp_path, "add", "--title", "Pràctica 1", "--subject", "RS"
@@ -79,3 +99,119 @@ def test_gs03_llistat_amb_tasques(tmp_path: Path) -> None:
         "[1] Pràctica 1 (RS) - estat: pendent\n"
         "[2] Examen parcial (SO) - estat: pendent\n"
     )
+
+
+def test_gs04_creacio_amb_data_limit_valida(tmp_path: Path) -> None:
+    resultat = executar_cli(
+        tmp_path, "add", "--title", "Pràctica 2", "--subject", "RS",
+        "--deadline", "2026-03-20",
+    )
+
+    assert resultat.stdout == "Tasca [ID: 1] creada amb èxit\n"
+    assert llegir_registres(tmp_path) == [
+        {
+            "id": 1,
+            "titol": "Pràctica 2",
+            "assignatura": "RS",
+            "estat": "pendent",
+            "data_limit": "2026-03-20",
+        }
+    ]
+
+
+def test_gs05_creacio_sense_data_limit(tmp_path: Path) -> None:
+    resultat = executar_cli(
+        tmp_path, "add", "--title", "Pràctica 2", "--subject", "RS"
+    )
+
+    assert resultat.stdout == "Tasca [ID: 1] creada amb èxit\n"
+    assert llegir_registres(tmp_path) == [
+        {
+            "id": 1,
+            "titol": "Pràctica 2",
+            "assignatura": "RS",
+            "estat": "pendent",
+            "data_limit": None,
+        }
+    ]
+
+
+def test_gs06_error_format_data_limit(tmp_path: Path) -> None:
+    resultat = executar_cli_error(
+        tmp_path, "add", "--title", "Pràctica 2", "--subject", "RS",
+        "--deadline", "20/03/2026",
+    )
+
+    assert resultat.stdout == (
+        "Format de data invàlid. Cal utilitzar YYYY-MM-DD.\n"
+    )
+    assert_sense_tasques_noves(tmp_path)
+
+
+def test_gs07_error_data_inexistent(tmp_path: Path) -> None:
+    resultat = executar_cli_error(
+        tmp_path, "add", "--title", "Pràctica 2", "--subject", "RS",
+        "--deadline", "2026-02-30",
+    )
+
+    assert resultat.stdout == "Data límit invàlida: 2026-02-30.\n"
+    assert_sense_tasques_noves(tmp_path)
+
+
+def test_gs08_error_any_no_bixest(tmp_path: Path) -> None:
+    resultat = executar_cli_error(
+        tmp_path, "add", "--title", "Pràctica 2", "--subject", "RS",
+        "--deadline", "2026-02-29",
+    )
+
+    assert resultat.stdout == "Data límit invàlida: 2026-02-29.\n"
+    assert_sense_tasques_noves(tmp_path)
+
+
+def test_gs09_data_limit_any_bixest(tmp_path: Path) -> None:
+    resultat = executar_cli(
+        tmp_path, "add", "--title", "Pràctica 2", "--subject", "RS",
+        "--deadline", "2024-02-29",
+    )
+
+    assert resultat.stdout == "Tasca [ID: 1] creada amb èxit\n"
+    assert llegir_registres(tmp_path) == [
+        {
+            "id": 1,
+            "titol": "Pràctica 2",
+            "assignatura": "RS",
+            "estat": "pendent",
+            "data_limit": "2024-02-29",
+        }
+    ]
+
+
+def test_rf16_carrega_tasques_antigues_sense_data_limit(tmp_path: Path) -> None:
+    fitxer = tmp_path / "data" / "tasks.json"
+    fitxer.parent.mkdir(parents=True, exist_ok=True)
+    fitxer.write_text(
+        json.dumps(
+            [
+                {
+                    "id": 1,
+                    "titol": "Pràctica antiga",
+                    "assignatura": "RS",
+                    "estat": "pendent",
+                }
+            ],
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    resultat = executar_cli(tmp_path, "list")
+
+    assert resultat.stdout == "[1] Pràctica antiga (RS) - estat: pendent\n"
+    assert llegir_registres(tmp_path) == [
+        {
+            "id": 1,
+            "titol": "Pràctica antiga",
+            "assignatura": "RS",
+            "estat": "pendent",
+        }
+    ]

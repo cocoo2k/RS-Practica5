@@ -46,7 +46,7 @@ Objectiu: Afegir dates límit opcionals, permetre modificar i completar tasques,
 
 - [x] Tasca 2.8: Integrar els indicadors al comandament `list` respectant el format de sortida definit. (Requisits RF-12, RF-13, RF-14 i RF-15; escenaris GS-18, GS-19, GS-20, GS-21, GS-22, GS-23 i GS-24)
 
-- [ ] Tasca 2.9: Crear tests de validació de dates, de creació de tasques amb i sense data límit, i de càrrega de tasques antigues sense el camp `data_limit`. (Requisits RF-16; escenaris GS-04, GS-05, GS-06, GS-07, GS-08 i GS-09)
+- [x] Tasca 2.9: Crear tests de validació de dates, de creació de tasques amb i sense data límit, i de càrrega de tasques antigues sense el camp `data_limit`. (Requisits RF-16; escenaris GS-04, GS-05, GS-06, GS-07, GS-08 i GS-09)
 
 - [ ] Tasca 2.10: Crear tests de modificació i compleció de tasques, incloent-hi els casos d'error i la modificació amb data límit invàlida. (Escenaris GS-10, GS-11, GS-12, GS-13, GS-14, GS-15, GS-16, GS-17 i GS-25)
 
