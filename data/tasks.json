@@ -1,14 +1,72 @@
 [
   {
     "id": 1,
-    "titol": "Pràctica 1",
+    "titol": "Pràctica 1: Anàlisi de requisits",
     "assignatura": "RS",
-    "estat": "pendent"
+    "estat": "pendent",
+    "data_limit": "2026-11-20"
   },
   {
     "id": 2,
-    "titol": "Examen parcial",
+    "titol": "Pràctica 2: Disseny de xarxes",
+    "assignatura": "XC",
+    "estat": "pendent",
+    "data_limit": "2026-11-28"
+  },
+  {
+    "id": 3,
+    "titol": "Pràctica 3: Consultes SQL",
+    "assignatura": "BD",
+    "estat": "pendent",
+    "data_limit": "2026-12-01"
+  },
+  {
+    "id": 4,
+    "titol": "Pràctica 4: Planificació de processos",
     "assignatura": "SO",
-    "estat": "pendent"
+    "estat": "pendent",
+    "data_limit": "2026-12-04"
+  },
+  {
+    "id": 5,
+    "titol": "Pràctica 5: Normalització de bases de dades",
+    "assignatura": "BD",
+    "estat": "pendent",
+    "data_limit": "2026-12-07"
+  },
+  {
+    "id": 6,
+    "titol": "Projecte final de xarxes",
+    "assignatura": "XC",
+    "estat": "pendent",
+    "data_limit": "2026-12-15"
+  },
+  {
+    "id": 7,
+    "titol": "Lectura de sistemes operatius",
+    "assignatura": "SO",
+    "estat": "pendent",
+    "data_limit": null
+  },
+  {
+    "id": 8,
+    "titol": "Pràctica 6: Implementació de cues",
+    "assignatura": "SO",
+    "estat": "completada",
+    "data_limit": "2026-11-15"
+  },
+  {
+    "id": 9,
+    "titol": "Pràctica 7: Proves de programari",
+    "assignatura": "RS",
+    "estat": "completada",
+    "data_limit": "2026-11-22"
+  },
+  {
+    "id": 10,
+    "titol": "Reflexió sobre bases de dades",
+    "assignatura": "BD",
+    "estat": "completada",
+    "data_limit": null
   }
 ]
