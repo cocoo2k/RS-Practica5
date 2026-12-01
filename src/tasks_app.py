@@ -71,22 +71,36 @@ def main() -> None:
         tasca = afegir_tasca(arguments.title, arguments.subject, data_limit)
         print(f"Tasca [ID: {tasca.id}] creada amb èxit")
     elif arguments.comanda == "edit":
+        if (arguments.title is None and arguments.subject is None
+                and arguments.deadline is None and arguments.state is None):
+            print("Cal indicar almenys un camp a modificar.")
+            sys.exit(1)
+
         tasques = carregar_tasques()
         tasca = next((t for t in tasques if t.id == arguments.id), None)
         if tasca is None:
             print(f"Tasca [ID: {arguments.id}] no trobada.")
             sys.exit(1)
 
+        nou_data_limit = None
+        if arguments.deadline is not None:
+            try:
+                nou_data_limit = validar_data_limit(arguments.deadline)
+            except ValueError as exc:
+                print(str(exc))
+                sys.exit(1)
+
+        if arguments.state is not None:
+            if arguments.state not in ("pendent", "completada"):
+                print("Estat invàlid. Valors permesos: pendent, completada.")
+                sys.exit(1)
+
         if arguments.title is not None:
             tasca.titol = arguments.title
         if arguments.subject is not None:
             tasca.assignatura = arguments.subject
         if arguments.deadline is not None:
-            try:
-                tasca.data_limit = validar_data_limit(arguments.deadline)
-            except ValueError as exc:
-                print(str(exc))
-                sys.exit(1)
+            tasca.data_limit = nou_data_limit
         if arguments.state is not None:
             tasca.estat = arguments.state
 
