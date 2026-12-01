@@ -1,5 +1,5 @@
 import re
-from datetime import datetime
+from datetime import date, datetime
 
 
 def validar_data_limit(data_limit: str) -> str:
@@ -10,6 +10,20 @@ def validar_data_limit(data_limit: str) -> str:
     except ValueError as exc:
         raise ValueError(f"Data límit invàlida: {data_limit}.") from exc
     return data_limit
+
+
+def calcular_indicador(tasca: "Task", avui: date | None = None) -> str | None:
+    if tasca.estat == "completada" or tasca.data_limit is None:
+        return None
+    if avui is None:
+        avui = date.today()
+    data_limit = datetime.strptime(tasca.data_limit, "%Y-%m-%d").date()
+    dies_restants = (data_limit - avui).days
+    if dies_restants < 0:
+        return "CADUCADA"
+    if dies_restants <= 6:
+        return "URGENT"
+    return None
 
 
 class Task:
