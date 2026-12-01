@@ -34,7 +34,7 @@ Objectiu: Afegir dates límit opcionals, permetre modificar i completar tasques,
 
 - [x] Tasca 2.2: Implementar una validació reutilitzable de dates límit amb format exacte `YYYY-MM-DD` i verificació de data real del calendari (incloent-hi anys bixests). (Requisits RF-06 i RF-07; escenaris GS-06, GS-07, GS-08, GS-09 i GS-25)
 
-- [ ] Tasca 2.3: Afegir l'opció opcional `--deadline` al comandament `add`, desant `data_limit` o `null` segons correspongui. (Requisits RF-05 i RF-06; escenaris GS-04 i GS-05)
+- [x] Tasca 2.3: Afegir l'opció opcional `--deadline` al comandament `add`, desant `data_limit` o `null` segons correspongui. (Requisits RF-05 i RF-06; escenaris GS-04 i GS-05)
 
 - [ ] Tasca 2.4: Implementar el comandament `edit --id` per modificar títol, assignatura, data límit i estat, conservant els camps no indicats. (Requisits RF-07; escenaris GS-10, GS-11, GS-12 i GS-25)
 

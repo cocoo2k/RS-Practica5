@@ -1,8 +1,9 @@
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from models import Task
+from models import Task, validar_data_limit
 
 RUTA_DADES = Path("data") / "tasks.json"
 
@@ -25,10 +26,11 @@ def desar_tasques(tasques: list[Task]) -> None:
     )
 
 
-def afegir_tasca(titol: str, assignatura: str) -> Task:
+def afegir_tasca(titol: str, assignatura: str,
+                  data_limit: str | None = None) -> Task:
     tasques = carregar_tasques()
     identificador = max((tasca.id for tasca in tasques), default=0) + 1
-    nova_tasca = Task(identificador, titol, assignatura)
+    nova_tasca = Task(identificador, titol, assignatura, data_limit=data_limit)
     tasques.append(nova_tasca)
     desar_tasques(tasques)
     return nova_tasca
@@ -44,13 +46,23 @@ def main() -> None:
     afegir.add_argument(
         "--subject", required=True, help="Assignatura de la tasca."
     )
+    afegir.add_argument(
+        "--deadline", required=False, help="Data límit (YYYY-MM-DD)."
+    )
     subcomandes.add_parser(
         "list", help="Mostra totes les tasques registrades."
     )
     arguments = analitzador.parse_args()
 
     if arguments.comanda == "add":
-        tasca = afegir_tasca(arguments.title, arguments.subject)
+        data_limit = None
+        if arguments.deadline is not None:
+            try:
+                data_limit = validar_data_limit(arguments.deadline)
+            except ValueError as exc:
+                print(str(exc))
+                sys.exit(1)
+        tasca = afegir_tasca(arguments.title, arguments.subject, data_limit)
         print(f"Tasca [ID: {tasca.id}] creada amb èxit")
     else:
         tasques = carregar_tasques()
