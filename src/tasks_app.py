@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 
-from models import Task, validar_data_limit
+from models import Task, calcular_indicador, validar_data_limit
 
 RUTA_DADES = Path("data") / "tasks.json"
 
@@ -125,10 +125,14 @@ def main() -> None:
             print("Registre de tasques buit.")
         else:
             for tasca in tasques:
-                print(
+                linia = (
                     f"[{tasca.id}] {tasca.titol} ({tasca.assignatura})"
                     f" - estat: {tasca.estat}"
                 )
+                indicador = calcular_indicador(tasca)
+                if indicador:
+                    linia += f" - {indicador}"
+                print(linia)
 
 
 if __name__ == "__main__":
