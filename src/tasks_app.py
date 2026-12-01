@@ -72,6 +72,10 @@ def main() -> None:
         "--summary", action="store_true",
         help="Mostra el resum de comptadors de les tasques."
     )
+    llistar.add_argument(
+        "--subject", required=False,
+        help="Filtra les tasques per assignatura."
+    )
     editar = subcomandes.add_parser("edit", help="Modifica una tasca existent.")
     editar.add_argument("--id", required=True, type=int, help="ID de la tasca.")
     editar.add_argument("--title", required=False, help="Nou títol.")
@@ -149,19 +153,26 @@ def main() -> None:
             print(f"Completades: {resum['completades']}")
             print(f"Caducades: {resum['caducades']}")
             print(f"Urgents: {resum['urgents']}")
-        elif not tasques:
-            print("Registre de tasques buit.")
         else:
-            avui = obtenir_avui()
-            for tasca in tasques:
-                linia = (
-                    f"[{tasca.id}] {tasca.titol} ({tasca.assignatura})"
-                    f" - estat: {tasca.estat}"
-                )
-                indicador = calcular_indicador(tasca, avui)
-                if indicador:
-                    linia += f" - {indicador}"
-                print(linia)
+            if arguments.subject is not None:
+                assignatura = arguments.subject.casefold()
+                tasques = [
+                    tasca for tasca in tasques
+                    if tasca.assignatura.casefold() == assignatura
+                ]
+            if not tasques:
+                print("Registre de tasques buit.")
+            else:
+                avui = obtenir_avui()
+                for tasca in tasques:
+                    linia = (
+                        f"[{tasca.id}] {tasca.titol} ({tasca.assignatura})"
+                        f" - estat: {tasca.estat}"
+                    )
+                    indicador = calcular_indicador(tasca, avui)
+                    if indicador:
+                        linia += f" - {indicador}"
+                    print(linia)
 
 
 if __name__ == "__main__":
