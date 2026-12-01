@@ -313,6 +313,26 @@ def test_gs15_error_complete_id_inexistent(tmp_path: Path) -> None:
     assert json.loads((tmp_path / "data" / "tasks.json").read_text(encoding="utf-8")) == original
 
 
+def test_gs26_error_edit_id_inexistent_sense_fitxer(tmp_path: Path) -> None:
+    fitxer = tmp_path / "data" / "tasks.json"
+
+    resultat = executar_cli_error(
+        tmp_path, "edit", "--id", "99", "--title", "Nova"
+    )
+
+    assert resultat.stdout == "Tasca [ID: 99] no trobada.\n"
+    assert not fitxer.exists()
+
+
+def test_gs27_error_complete_id_inexistent_sense_fitxer(tmp_path: Path) -> None:
+    fitxer = tmp_path / "data" / "tasks.json"
+
+    resultat = executar_cli_error(tmp_path, "complete", "--id", "99")
+
+    assert resultat.stdout == "Tasca [ID: 99] no trobada.\n"
+    assert not fitxer.exists()
+
+
 def test_gs16_error_estat_invalid(tmp_path: Path) -> None:
     original = [{
         "id": 1, "titol": "Pràctica 1", "assignatura": "RS",

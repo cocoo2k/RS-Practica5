@@ -38,9 +38,9 @@ Objectiu: Afegir dates límit opcionals, permetre modificar i completar tasques,
 
 - [x] Tasca 2.4: Implementar el comandament `edit --id` per modificar títol, assignatura, data límit i estat, conservant els camps no indicats. (Requisits RF-07; escenaris GS-10, GS-11, GS-12 i GS-25)
 
-- [x] Tasca 2.5: Afegir les validacions d'error del comandament `edit`: estat invàlid, cap camp a modificar i ID inexistent. (Requisits RF-08, RF-10 i RF-11; escenaris GS-14, GS-16 i GS-17)
+- [x] Tasca 2.5: Afegir les validacions d'error del comandament `edit`: estat invàlid, cap camp a modificar i ID inexistent. (Requisits RF-08, RF-10 i RF-11; escenaris GS-14, GS-16, GS-17 i GS-26)
 
-- [x] Tasca 2.6: Implementar el comandament `complete --id` per marcar una tasca com a `completada`, incloent-hi l'error per ID inexistent. (Requisits RF-09 i RF-10; escenaris GS-13 i GS-15)
+- [x] Tasca 2.6: Implementar el comandament `complete --id` per marcar una tasca com a `completada`, incloent-hi l'error per ID inexistent. (Requisits RF-09 i RF-10; escenaris GS-13, GS-15 i GS-27)
 
 - [x] Tasca 2.7: Implementar la lògica de càlcul d'indicadors temporals `CADUCADA` i `URGENT` a partir de la data actual del sistema (fixable per als tests), l'estat i la data límit. (Requisits RF-12, RF-13, RF-14 i RF-17)
 
@@ -48,9 +48,9 @@ Objectiu: Afegir dates límit opcionals, permetre modificar i completar tasques,
 
 - [x] Tasca 2.9: Crear tests de validació de dates, de creació de tasques amb i sense data límit, i de càrrega de tasques antigues sense el camp `data_limit`. (Requisits RF-16; escenaris GS-04, GS-05, GS-06, GS-07, GS-08 i GS-09)
 
-- [x] Tasca 2.10: Crear tests de modificació i compleció de tasques, incloent-hi els casos d'error i la modificació amb data límit invàlida. (Escenaris GS-10, GS-11, GS-12, GS-13, GS-14, GS-15, GS-16, GS-17 i GS-25)
+- [x] Tasca 2.10: Crear tests de modificació i compleció de tasques, incloent-hi els casos d'error i la modificació amb data límit invàlida. (Escenaris GS-10, GS-11, GS-12, GS-13, GS-14, GS-15, GS-16, GS-17, GS-25, GS-26 i GS-27)
 
 - [x] Tasca 2.11: Crear tests dels indicadors de caducitat i urgència fixant la data actual per garantir la reproducibilitat, incloent-hi els casos frontera de 0, 6 i 7 dies. (Requisits RF-17; escenaris GS-18, GS-19, GS-20, GS-21, GS-22, GS-23 i GS-24)
 
-- [/] Tasca 2.12: Validar l'execució amb OpenCode i verificar que tots els tests passen (`python3 -m pytest test`), revisant la cobertura dels requisits i escenaris del Sprint 2. (Requisits RF-05 a RF-17; escenaris GS-04 a GS-25)
+- [x] Tasca 2.12: Validar l'execució amb OpenCode i verificar que tots els tests passen (`python3 -m pytest test`), revisant la cobertura dels requisits i escenaris del Sprint 2, inclòs el cas límit entre RF-02 i RF-10. (Requisits RF-02 i RF-05 a RF-17; escenaris GS-04 a GS-27)
 

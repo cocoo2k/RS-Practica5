@@ -10,8 +10,10 @@ from models import Task, calcular_indicador, validar_data_limit
 RUTA_DADES = Path("data") / "tasks.json"
 
 
-def carregar_tasques() -> list[Task]:
+def carregar_tasques(crear_si_falta: bool = True) -> list[Task]:
     if not RUTA_DADES.exists():
+        if not crear_si_falta:
+            return []
         RUTA_DADES.parent.mkdir(parents=True, exist_ok=True)
         RUTA_DADES.write_text("[]", encoding="utf-8")
         return []
@@ -89,7 +91,7 @@ def main() -> None:
             print("Cal indicar almenys un camp a modificar.")
             sys.exit(1)
 
-        tasques = carregar_tasques()
+        tasques = carregar_tasques(crear_si_falta=False)
         tasca = next((t for t in tasques if t.id == arguments.id), None)
         if tasca is None:
             print(f"Tasca [ID: {arguments.id}] no trobada.")
@@ -120,7 +122,7 @@ def main() -> None:
         desar_tasques(tasques)
         print(f"Tasca [ID: {tasca.id}] modificada amb èxit")
     elif arguments.comanda == "complete":
-        tasques = carregar_tasques()
+        tasques = carregar_tasques(crear_si_falta=False)
         tasca = next((t for t in tasques if t.id == arguments.id), None)
         if tasca is None:
             print(f"Tasca [ID: {arguments.id}] no trobada.")

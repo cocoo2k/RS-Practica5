@@ -29,7 +29,7 @@ classDiagram
 
 ## 4. Requisits
 - RF-01 : El sistema tasks_app ha de guardar les tasques en un fitxer JSON de persistència local.
-- RF-02 : Si el fitxer `data/tasks.json` no existeix, el sistema tasks_app ha de crear `data/tasks.json`  inicialitzat amb una llista JSON buida ([])
+- RF-02 : Si el fitxer `data/tasks.json` no existeix, els comandaments `add` i `list` han de crear `data/tasks.json` inicialitzat amb una llista JSON buida ([]). Els comandaments `edit` i `complete` no han de crear el fitxer: si no existeix, cap d'aquestes operacions pot modificar-lo ni generar-lo, i ha de continuar sense existir.
 - RF-03 : El sistema tasks_app ha de proveir a l'estudiant la capacitat de crear una nova tasca amb estat 'pendent' mitjançant el comandament add --title <títol> --subject <assignatura>.
 - RF-04: El sistema tasks_app ha de proveir a l’estudiant la capacitat de visualitzar totes les tasques registrades (incloent-hi el seu ID, títol, assignatura i estat) mitjançant el comandament list.
 - RF-05: El sistema tasks_app ha de permetre afegir una data límit opcional a una nova tasca mitjançant l'opció `--deadline <YYYY-MM-DD>` del comandament `add`. Si no s'indica, el camp `data_limit` ha de quedar a `null`.
@@ -37,7 +37,7 @@ classDiagram
 - RF-07: El sistema tasks_app ha de permetre modificar el títol, l'assignatura, la data límit i l'estat d'una tasca existent mitjançant el comandament `edit --id <id> [--title <títol>] [--subject <assignatura>] [--deadline <YYYY-MM-DD>] [--state <estat>]`, conservant sense canvis els camps que no s'especifiquin.
 - RF-08: El sistema tasks_app ha de validar que l'estat d'una tasca només pugui ser `pendent` o `completada`. Qualsevol altre valor ha de ser rebutjat sense modificar la tasca.
 - RF-09: El sistema tasks_app ha de permetre marcar una tasca com a completada mitjançant el comandament `complete --id <id>`, actualitzant el seu estat a `completada`.
-- RF-10: El sistema tasks_app ha de rebutjar els comandaments `edit` i `complete` sobre un ID inexistent, mostrant un missatge d'error i sense modificar `data/tasks.json`.
+- RF-10: El sistema tasks_app ha de rebutjar els comandaments `edit` i `complete` sobre un ID inexistent, mostrant un missatge d'error i sense modificar `data/tasks.json`. Això inclou el cas en què el fitxer encara no existeix: l'operació fallida no l'ha de crear (vegeu RF-02 i GS-26/GS-27).
 - RF-11: El sistema tasks_app ha de rebutjar un comandament `edit` que no inclogui cap camp a modificar.
 - RF-12: El comandament `list` ha de mostrar l'indicador `CADUCADA` quan una tasca tingui estat `pendent` i una data límit anterior a la data actual del sistema.
 - RF-13: El comandament `list` ha de mostrar l'indicador `URGENT` quan una tasca tingui estat `pendent` i una data límit compresa entre la data actual del sistema i els pròxims 6 dies (ambdós extrems inclosos).
@@ -233,3 +233,15 @@ classDiagram
   quan l’estudiant executa `python src/tasks_app.py edit --id 1 --deadline 2026-02-30`
   aleshores el sistema mostra l'error `Data límit invàlida: 2026-02-30.`
   i la tasca manté sense canvis `títol` = `Pràctica 1`, `assignatura` = `RS`, `estat` = `pendent` i `data_limit` = `2026-03-20`.
+
+- GS-26: Error en modificar una tasca inexistent quan `data/tasks.json` no existeix
+  Atès que el fitxer `data/tasks.json` no existeix
+  quan l’estudiant executa `python src/tasks_app.py edit --id 99 --title 'Nova'`
+  aleshores el sistema mostra l'error `Tasca [ID: 99] no trobada.`
+  i el fitxer `data/tasks.json` continua sense existir.
+
+- GS-27: Error en completar una tasca inexistent quan `data/tasks.json` no existeix
+  Atès que el fitxer `data/tasks.json` no existeix
+  quan l’estudiant executa `python src/tasks_app.py complete --id 99`
+  aleshores el sistema mostra l'error `Tasca [ID: 99] no trobada.`
+  i el fitxer `data/tasks.json` continua sense existir.
