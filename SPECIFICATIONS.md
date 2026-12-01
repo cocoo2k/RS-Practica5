@@ -309,7 +309,7 @@ classDiagram
   i el fitxer `data/tasks.json` queda creat amb una llista JSON buida.
 
 - GS-31: Filtre per assignatura ignorant majúscules i minúscules
-  Atès que el fitxer `data/tasks.json` conté les següents tasques:
+  Atès que avui és `2026-03-10` i el fitxer `data/tasks.json` conté les següents tasques:
     | id | títol      | assignatura | estat   | data_limit |
     | 1  | Pràctica 1 | RS          | pendent | 2026-03-20 |
     | 2  | Examen     | SO          | pendent | 2026-03-21 |
@@ -325,7 +325,7 @@ classDiagram
   i no mostra cap altra línia de llistat.
 
 - GS-33: Filtre per paraula clau parcial ignorant majúscules i minúscules
-  Atès que el fitxer `data/tasks.json` conté les següents tasques:
+  Atès que avui és `2026-03-10` i el fitxer `data/tasks.json` conté les següents tasques:
     | id | títol          | assignatura | estat   | data_limit |
     | 1  | Pràctica 1     | RS          | pendent | 2026-03-20 |
     | 2  | Examen parcial | SO          | pendent | 2026-03-21 |
@@ -343,7 +343,7 @@ classDiagram
   i no mostra cap altra línia de llistat.
 
 - GS-35: Combinació dels filtres d'assignatura i paraula clau
-  Atès que el fitxer `data/tasks.json` conté les següents tasques:
+  Atès que avui és `2026-03-10` i el fitxer `data/tasks.json` conté les següents tasques:
     | id | títol          | assignatura | estat   | data_limit |
     | 1  | Pràctica 1     | RS          | pendent | 2026-03-20 |
     | 2  | Examen parcial | RS          | pendent | 2026-03-21 |
