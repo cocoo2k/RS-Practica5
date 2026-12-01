@@ -1,3 +1,17 @@
+import re
+from datetime import datetime
+
+
+def validar_data_limit(data_limit: str) -> str:
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", data_limit):
+        raise ValueError("Format de data invàlid. Cal utilitzar YYYY-MM-DD.")
+    try:
+        datetime.strptime(data_limit, "%Y-%m-%d")
+    except ValueError as exc:
+        raise ValueError(f"Data límit invàlida: {data_limit}.") from exc
+    return data_limit
+
+
 class Task:
     def __init__(self, id: int, titol: str, assignatura: str,
                  estat: str = "pendent", data_limit: str | None = None) -> None:
