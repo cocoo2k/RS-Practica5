@@ -80,5 +80,5 @@ Objectiu: Afegir el resum de comptadors i els filtres de consulta per assignatur
 
 - [x] Tasca 3.9: Crear els tests dels casos d'error i de conservació de les dades: filtres buits, combinacions incompatibles, ordre de validació, absència de creació o modificació del fitxer i consultes de només lectura. Depèn de la Tasca 3.6. (Requisits RF-02, RF-24, RF-25 i RF-26; escenaris GS-36, GS-37, GS-38, GS-39, GS-40, GS-42, GS-43 i GS-44)
 
-- [ ] Tasca 3.10: Realitzar la validació final del Sprint 3 i comprovar que tots els tests dels increments 1, 2 i 3 passen (`python3 -m pytest test`), revisant la cobertura dels requisits i escenaris del Sprint 3 i les regressions dels Sprints 1 i 2. Depèn de les Tasques 3.7, 3.8 i 3.9. (Requisits RF-01 a RF-26; escenaris GS-01 a GS-44)
+- [x] Tasca 3.10: Realitzar la validació final del Sprint 3 i comprovar que tots els tests dels increments 1, 2 i 3 passen (`python3 -m pytest test`), revisant la cobertura dels requisits i escenaris del Sprint 3 i les regressions dels Sprints 1 i 2. Depèn de les Tasques 3.7, 3.8 i 3.9. (Requisits RF-01 a RF-26; escenaris GS-01 a GS-44)
 
