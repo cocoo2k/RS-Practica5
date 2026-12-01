@@ -37,6 +37,7 @@ def test_gs01_creacio_tasca(tmp_path: Path) -> None:
             "titol": "Pràctica 1",
             "assignatura": "RS",
             "estat": "pendent",
+            "data_limit": None,
         }
     ]
 

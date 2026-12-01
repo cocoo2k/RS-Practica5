@@ -30,7 +30,7 @@ Objectiu: Afegir dates límit opcionals, permetre modificar i completar tasques,
 
 ### Tasques d'Execució:
 
-- [ ] Tasca 2.1: Actualitzar el model de dades `Task` a `src/models.py` amb el camp opcional `data_limit`, incloent-hi la serialització, la deserialització JSON i la càrrega de tasques antigues sense aquest camp com a `null`. (Requisits RF-05, RF-14 i RF-16)
+- [x] Tasca 2.1: Actualitzar el model de dades `Task` a `src/models.py` amb el camp opcional `data_limit`, incloent-hi la serialització, la deserialització JSON i la càrrega de tasques antigues sense aquest camp com a `null`. (Requisits RF-05, RF-14 i RF-16)
 
 - [ ] Tasca 2.2: Implementar una validació reutilitzable de dates límit amb format exacte `YYYY-MM-DD` i verificació de data real del calendari (incloent-hi anys bixests). (Requisits RF-06 i RF-07; escenaris GS-06, GS-07, GS-08, GS-09 i GS-25)
 
