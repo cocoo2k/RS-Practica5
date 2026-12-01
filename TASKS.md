@@ -62,7 +62,7 @@ Objectiu: Afegir el resum de comptadors i els filtres de consulta per assignatur
 
 ### Tasques d'Execució:
 
-- [ ] Tasca 3.1: Implementar la lògica de càlcul dels comptadors del resum (`total`, `pendents`, `completades`, `caducades` i `urgents`), reutilitzant els indicadors temporals del Sprint 2 i retornant tots els comptadors a `0` quan el registre és buit. Depèn de la Tasca 2.7. (Requisits RF-12, RF-13, RF-14, RF-18, RF-19 i RF-26; escenaris GS-28 i GS-29)
+- [x] Tasca 3.1: Implementar la lògica de càlcul dels comptadors del resum (`total`, `pendents`, `completades`, `caducades` i `urgents`), reutilitzant els indicadors temporals del Sprint 2 i retornant tots els comptadors a `0` quan el registre és buit. Depèn de la Tasca 2.7. (Requisits RF-12, RF-13, RF-14, RF-18, RF-19 i RF-26; escenaris GS-28 i GS-29)
 
 - [ ] Tasca 3.2: Integrar l'opció `--summary` al comandament `list` amb el format exacte de cinc línies, creant el fitxer buit quan no existeixi i sense modificar les dades. Depèn de la Tasca 3.1. (Requisits RF-02, RF-18, RF-19 i RF-26; escenaris GS-28, GS-29, GS-30 i GS-43)
 

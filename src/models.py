@@ -53,3 +53,26 @@ class Task:
             estat=dades["estat"],
             data_limit=dades.get("data_limit"),
         )
+
+
+def calcular_resum(tasques: list[Task],
+                   avui: date | None = None) -> dict[str, int]:
+    resum = {
+        "total": 0,
+        "pendents": 0,
+        "completades": 0,
+        "caducades": 0,
+        "urgents": 0,
+    }
+    for tasca in tasques:
+        resum["total"] += 1
+        if tasca.estat == "completada":
+            resum["completades"] += 1
+        elif tasca.estat == "pendent":
+            resum["pendents"] += 1
+            indicador = calcular_indicador(tasca, avui)
+            if indicador == "CADUCADA":
+                resum["caducades"] += 1
+            elif indicador == "URGENT":
+                resum["urgents"] += 1
+    return resum
