@@ -456,3 +456,97 @@ def test_gs24_llistat_combinat(tmp_path: Path) -> None:
         "[4] Treball final (XARXES) - estat: completada\n"
         "[5] Lectura (ED) - estat: pendent\n"
     )
+
+
+def test_gs28_resum_amb_tots_els_casos(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-09"},
+        {"id": 2, "titol": "Pràctica 2", "assignatura": "SO",
+         "estat": "pendent", "data_limit": "2026-03-10"},
+        {"id": 3, "titol": "Pràctica 3", "assignatura": "BD",
+         "estat": "pendent", "data_limit": "2026-03-16"},
+        {"id": 4, "titol": "Pràctica 4", "assignatura": "ED",
+         "estat": "pendent", "data_limit": "2026-03-17"},
+        {"id": 5, "titol": "Lectura", "assignatura": "ED",
+         "estat": "pendent", "data_limit": None},
+        {"id": 6, "titol": "Treball final", "assignatura": "XARXES",
+         "estat": "completada", "data_limit": "2026-03-01"},
+        {"id": 7, "titol": "Examen final", "assignatura": "SO",
+         "estat": "completada", "data_limit": "2026-04-01"},
+    ])
+
+    resultat = executar_cli(
+        tmp_path, "list", "--summary",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == (
+        "Total: 7\n"
+        "Pendents: 5\n"
+        "Completades: 2\n"
+        "Caducades: 1\n"
+        "Urgents: 2\n"
+    )
+
+
+def test_gs29_resum_amb_registre_buit(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [])
+
+    resultat = executar_cli(
+        tmp_path, "list", "--summary",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == (
+        "Total: 0\n"
+        "Pendents: 0\n"
+        "Completades: 0\n"
+        "Caducades: 0\n"
+        "Urgents: 0\n"
+    )
+
+
+def test_gs30_resum_amb_fitxer_inexistent(tmp_path: Path) -> None:
+    fitxer = tmp_path / "data" / "tasks.json"
+    assert not fitxer.exists()
+
+    resultat = executar_cli(
+        tmp_path, "list", "--summary",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == (
+        "Total: 0\n"
+        "Pendents: 0\n"
+        "Completades: 0\n"
+        "Caducades: 0\n"
+        "Urgents: 0\n"
+    )
+    assert fitxer.exists()
+    assert llegir_registres(tmp_path) == []
+
+
+def test_gs43_resum_no_modifica_el_fitxer(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-09"},
+        {"id": 2, "titol": "Examen final", "assignatura": "SO",
+         "estat": "completada", "data_limit": "2026-03-01"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_text(encoding="utf-8")
+
+    resultat = executar_cli(
+        tmp_path, "list", "--summary",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == (
+        "Total: 2\n"
+        "Pendents: 1\n"
+        "Completades: 1\n"
+        "Caducades: 1\n"
+        "Urgents: 0\n"
+    )
+    assert fitxer.read_text(encoding="utf-8") == contingut_original
