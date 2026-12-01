@@ -54,3 +54,31 @@ Objectiu: Afegir dates límit opcionals, permetre modificar i completar tasques,
 
 - [x] Tasca 2.12: Validar l'execució amb OpenCode i verificar que tots els tests passen (`python3 -m pytest test`), revisant la cobertura dels requisits i escenaris del Sprint 2, inclòs el cas límit entre RF-02 i RF-10. (Requisits RF-02 i RF-05 a RF-17; escenaris GS-04 a GS-27)
 
+
+
+## Increment 3: Sprint 3 - Resum i filtres de tasques
+
+Objectiu: Afegir el resum de comptadors i els filtres de consulta per assignatura i paraula clau, amb les validacions corresponents i sense alterar el comportament dels increments anteriors.
+
+### Tasques d'Execució:
+
+- [ ] Tasca 3.1: Implementar la lògica de càlcul dels comptadors del resum (`total`, `pendents`, `completades`, `caducades` i `urgents`), reutilitzant els indicadors temporals del Sprint 2 i retornant tots els comptadors a `0` quan el registre és buit. Depèn de la Tasca 2.7. (Requisits RF-12, RF-13, RF-14, RF-18, RF-19 i RF-26; escenaris GS-28 i GS-29)
+
+- [ ] Tasca 3.2: Integrar l'opció `--summary` al comandament `list` amb el format exacte de cinc línies, creant el fitxer buit quan no existeixi i sense modificar les dades. Depèn de la Tasca 3.1. (Requisits RF-02, RF-18, RF-19 i RF-26; escenaris GS-28, GS-29, GS-30 i GS-43)
+
+- [ ] Tasca 3.3: Implementar el filtre `--subject` amb coincidència exacta i insensible a majúscules i minúscules, conservant l'ordre, el format i els indicadors temporals. Depèn de la Tasca 3.2. (Requisits RF-20 i RF-26; escenaris GS-31 i GS-42)
+
+- [ ] Tasca 3.4: Implementar el filtre `--keyword` amb cerca parcial dins del títol i insensible a majúscules i minúscules, conservant l'ordre, el format i els indicadors temporals. Depèn de la Tasca 3.3. (Requisits RF-21 i RF-26; escenaris GS-33 i GS-42)
+
+- [ ] Tasca 3.5: Integrar la combinació de `--subject` i `--keyword` amb semàntica AND, el missatge exacte quan no hi ha coincidències i la conservació de l'ordre, el format i els indicadors; inclou la creació del fitxer buit en consultes vàlides sense fitxer. Depèn de les Tasques 3.3 i 3.4. (Requisits RF-02, RF-22, RF-23 i RF-26; escenaris GS-32, GS-34, GS-35, GS-36 i GS-41)
+
+- [ ] Tasca 3.6: Implementar les validacions d'arguments: rebutjar filtres buits o formats només per espais, rebutjar `--summary` combinat amb `--subject` o `--keyword`, aplicar l'ordre de validació definit i sortir amb codi diferent de zero sense modificar ni crear el fitxer. Depèn de les Tasques 3.2, 3.3, 3.4 i 3.5. (Requisits RF-02, RF-24 i RF-25; escenaris GS-37, GS-38, GS-39, GS-40 i GS-44)
+
+- [ ] Tasca 3.7: Crear els tests automatitzats del resum amb la data fixada mitjançant `TASKS_APP_AVUI`, incloent-hi registre buit, fitxer inexistent i consulta sense modificació. Depèn de la Tasca 3.2. (Requisits RF-02, RF-17, RF-18, RF-19 i RF-26; escenaris GS-28, GS-29, GS-30 i GS-43)
+
+- [ ] Tasca 3.8: Crear els tests automatitzats dels filtres per assignatura i paraula clau, incloent-hi majúscules i minúscules, cerca parcial, combinació, absència de coincidències, fitxer inexistent i conservació dels indicadors temporals. Depèn de la Tasca 3.5. (Requisits RF-20, RF-21, RF-22, RF-23 i RF-26; escenaris GS-31, GS-32, GS-33, GS-34, GS-35, GS-36, GS-41 i GS-42)
+
+- [ ] Tasca 3.9: Crear els tests dels casos d'error i de conservació de les dades: filtres buits, combinacions incompatibles, ordre de validació, absència de creació o modificació del fitxer i consultes de només lectura. Depèn de la Tasca 3.6. (Requisits RF-02, RF-24, RF-25 i RF-26; escenaris GS-36, GS-37, GS-38, GS-39, GS-40, GS-42, GS-43 i GS-44)
+
+- [ ] Tasca 3.10: Realitzar la validació final del Sprint 3 i comprovar que tots els tests dels increments 1, 2 i 3 passen (`python3 -m pytest test`), revisant la cobertura dels requisits i escenaris del Sprint 3 i les regressions dels Sprints 1 i 2. Depèn de les Tasques 3.7, 3.8 i 3.9. (Requisits RF-01 a RF-26; escenaris GS-01 a GS-44)
+
