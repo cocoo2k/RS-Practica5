@@ -70,7 +70,7 @@ Objectiu: Afegir el resum de comptadors i els filtres de consulta per assignatur
 
 - [x] Tasca 3.4: Implementar el filtre `--keyword` amb cerca parcial dins del títol i insensible a majúscules i minúscules, conservant l'ordre, el format i els indicadors temporals. Depèn de la Tasca 3.3. (Requisits RF-21 i RF-26; escenaris GS-33 i GS-42)
 
-- [ ] Tasca 3.5: Integrar la combinació de `--subject` i `--keyword` amb semàntica AND, el missatge exacte quan no hi ha coincidències i la conservació de l'ordre, el format i els indicadors; inclou la creació del fitxer buit en consultes vàlides sense fitxer. Depèn de les Tasques 3.3 i 3.4. (Requisits RF-02, RF-22, RF-23 i RF-26; escenaris GS-32, GS-34, GS-35, GS-36 i GS-41)
+- [x] Tasca 3.5: Integrar la combinació de `--subject` i `--keyword` amb semàntica AND, el missatge exacte quan no hi ha coincidències i la conservació de l'ordre, el format i els indicadors; inclou la creació del fitxer buit en consultes vàlides sense fitxer. Depèn de les Tasques 3.3 i 3.4. (Requisits RF-02, RF-22, RF-23 i RF-26; escenaris GS-32, GS-34, GS-35, GS-36 i GS-41)
 
 - [ ] Tasca 3.6: Implementar les validacions d'arguments: rebutjar filtres buits o formats només per espais, rebutjar `--summary` combinat amb `--subject` o `--keyword`, aplicar l'ordre de validació definit i sortir amb codi diferent de zero sense modificar ni crear el fitxer. Depèn de les Tasques 3.2, 3.3, 3.4 i 3.5. (Requisits RF-02, RF-24 i RF-25; escenaris GS-37, GS-38, GS-39, GS-40 i GS-44)
 

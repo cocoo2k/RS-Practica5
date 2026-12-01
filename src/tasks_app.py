@@ -158,6 +158,10 @@ def main() -> None:
             print(f"Caducades: {resum['caducades']}")
             print(f"Urgents: {resum['urgents']}")
         else:
+            hi_ha_filtres = (
+                arguments.subject is not None
+                or arguments.keyword is not None
+            )
             if arguments.subject is not None:
                 assignatura = arguments.subject.casefold()
                 tasques = [
@@ -171,7 +175,12 @@ def main() -> None:
                     if paraula in tasca.titol.casefold()
                 ]
             if not tasques:
-                print("Registre de tasques buit.")
+                if hi_ha_filtres:
+                    print(
+                        "No s'han trobat tasques amb els filtres indicats."
+                    )
+                else:
+                    print("Registre de tasques buit.")
             else:
                 avui = obtenir_avui()
                 for tasca in tasques:
