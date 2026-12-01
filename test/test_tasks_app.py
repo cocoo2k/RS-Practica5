@@ -718,3 +718,142 @@ def test_gs42_filtres_conserven_format_ordre_i_indicadors(
         "[4] Pràctica 3 (RS) - estat: completada\n"
     )
     assert fitxer.read_text(encoding="utf-8") == contingut_original
+
+
+def test_gs37_error_subject_buit_amb_fitxer(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-20"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_bytes()
+
+    resultat = executar_cli_error(
+        tmp_path, "list", "--subject", "   "
+    )
+
+    assert resultat.stdout == "El filtre --subject no pot estar buit.\n"
+    assert fitxer.read_bytes() == contingut_original
+
+
+def test_gs38_error_keyword_espais_sense_fitxer(tmp_path: Path) -> None:
+    fitxer = tmp_path / "data" / "tasks.json"
+    assert not fitxer.exists()
+
+    resultat = executar_cli_error(
+        tmp_path, "list", "--keyword", "   "
+    )
+
+    assert resultat.stdout == "El filtre --keyword no pot estar buit.\n"
+    assert not fitxer.exists()
+
+
+def test_gs39_error_summary_subject_sense_fitxer(tmp_path: Path) -> None:
+    fitxer = tmp_path / "data" / "tasks.json"
+    assert not fitxer.exists()
+
+    resultat = executar_cli_error(
+        tmp_path, "list", "--summary", "--subject", "RS"
+    )
+
+    assert resultat.stdout == (
+        "L'opció --summary no es pot combinar amb --subject ni --keyword.\n"
+    )
+    assert not fitxer.exists()
+
+
+def test_gs40_error_summary_keyword_amb_fitxer(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-20"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_bytes()
+
+    resultat = executar_cli_error(
+        tmp_path, "list", "--summary", "--keyword", "pràctica"
+    )
+
+    assert resultat.stdout == (
+        "L'opció --summary no es pot combinar amb --subject ni --keyword.\n"
+    )
+    assert fitxer.read_bytes() == contingut_original
+
+
+def test_gs44_error_dos_filtres_buits_prioritat_subject(
+    tmp_path: Path,
+) -> None:
+    fitxer = tmp_path / "data" / "tasks.json"
+    assert not fitxer.exists()
+
+    resultat = executar_cli_error(
+        tmp_path, "list", "--subject", "", "--keyword", "   "
+    )
+
+    assert resultat.stdout == "El filtre --subject no pot estar buit.\n"
+    assert not fitxer.exists()
+
+
+def test_rf24_error_subject_cadena_buida(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-20"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_bytes()
+
+    resultat = executar_cli_error(
+        tmp_path, "list", "--subject", ""
+    )
+
+    assert resultat.stdout == "El filtre --subject no pot estar buit.\n"
+    assert fitxer.read_bytes() == contingut_original
+
+
+def test_rf24_error_keyword_cadena_buida(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-20"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_bytes()
+
+    resultat = executar_cli_error(
+        tmp_path, "list", "--keyword", ""
+    )
+
+    assert resultat.stdout == "El filtre --keyword no pot estar buit.\n"
+    assert fitxer.read_bytes() == contingut_original
+
+
+def test_rf25_error_summary_filtre_buit_prioritat(tmp_path: Path) -> None:
+    fitxer = tmp_path / "data" / "tasks.json"
+    assert not fitxer.exists()
+
+    resultat = executar_cli_error(
+        tmp_path, "list", "--summary", "--subject", "   "
+    )
+
+    assert resultat.stdout == (
+        "L'opció --summary no es pot combinar amb --subject ni --keyword.\n"
+    )
+    assert not fitxer.exists()
+
+
+def test_rf25_error_summary_amb_dos_filtres(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-20"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_bytes()
+
+    resultat = executar_cli_error(
+        tmp_path, "list", "--summary",
+        "--subject", "RS", "--keyword", "pràctica",
+    )
+
+    assert resultat.stdout == (
+        "L'opció --summary no es pot combinar amb --subject ni --keyword.\n"
+    )
+    assert fitxer.read_bytes() == contingut_original
