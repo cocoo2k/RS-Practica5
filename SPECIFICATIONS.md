@@ -43,6 +43,8 @@ classDiagram
 - RF-13: El comandament `list` ha de mostrar l'indicador `URGENT` quan una tasca tingui estat `pendent` i una data límit compresa entre la data actual del sistema i els pròxims 6 dies (ambdós extrems inclosos).
 - RF-14: El comandament `list` no ha de mostrar cap indicador (`CADUCADA` ni `URGENT`) per a les tasques amb estat `completada` ni per a les tasques sense data límit (`data_limit` a `null`).
 - RF-15: Quan s'hagi de mostrar un indicador, el format de sortida del comandament `list` ha de ser `[<id>] <títol> (<assignatura>) - estat: <estat> - <INDICADOR>`.
+- RF-16: El sistema tasks_app ha de carregar correctament les tasques antigues que no incloguin el camp `data_limit`, interpretant aquest camp com a `null` i sense produir errors.
+- RF-17: Per garantir la reproducibilitat independentment del dia d'execució, els tests dels indicadors temporals han de poder fixar la data actual del sistema utilitzada pel càlcul de `CADUCADA` i `URGENT`.
 
 ## 5. Criteris d’acceptació i proves (Gherkin scenarios)
 - GS-01: Creació correcta d'una tasca
@@ -223,3 +225,11 @@ classDiagram
     "[3] Pràctica 3 (BD) - estat: pendent"
     "[4] Treball final (XARXES) - estat: completada"
     "[5] Lectura (ED) - estat: pendent"
+
+- GS-25: Error de data límit invàlida en modificar una tasca
+  Atès que el fitxer `data/tasks.json` conté la tasca:
+    | id | títol      | assignatura | estat   | data_limit |
+    | 1  | Pràctica 1 | RS          | pendent | 2026-03-20 |
+  quan l’estudiant executa `python src/tasks_app.py edit --id 1 --deadline 2026-02-30`
+  aleshores el sistema mostra l'error `Data límit invàlida: 2026-02-30.`
+  i la tasca manté sense canvis `títol` = `Pràctica 1`, `assignatura` = `RS`, `estat` = `pendent` i `data_limit` = `2026-03-20`.
