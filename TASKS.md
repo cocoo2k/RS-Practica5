@@ -72,7 +72,7 @@ Objectiu: Afegir el resum de comptadors i els filtres de consulta per assignatur
 
 - [x] Tasca 3.5: Integrar la combinació de `--subject` i `--keyword` amb semàntica AND, el missatge exacte quan no hi ha coincidències i la conservació de l'ordre, el format i els indicadors; inclou la creació del fitxer buit en consultes vàlides sense fitxer. Depèn de les Tasques 3.3 i 3.4. (Requisits RF-02, RF-22, RF-23 i RF-26; escenaris GS-32, GS-34, GS-35, GS-36 i GS-41)
 
-- [ ] Tasca 3.6: Implementar les validacions d'arguments: rebutjar filtres buits o formats només per espais, rebutjar `--summary` combinat amb `--subject` o `--keyword`, aplicar l'ordre de validació definit i sortir amb codi diferent de zero sense modificar ni crear el fitxer. Depèn de les Tasques 3.2, 3.3, 3.4 i 3.5. (Requisits RF-02, RF-24 i RF-25; escenaris GS-37, GS-38, GS-39, GS-40 i GS-44)
+- [x] Tasca 3.6: Implementar les validacions d'arguments: rebutjar filtres buits o formats només per espais, rebutjar `--summary` combinat amb `--subject` o `--keyword`, aplicar l'ordre de validació definit i sortir amb codi diferent de zero sense modificar ni crear el fitxer. Depèn de les Tasques 3.2, 3.3, 3.4 i 3.5. (Requisits RF-02, RF-24 i RF-25; escenaris GS-37, GS-38, GS-39, GS-40 i GS-44)
 
 - [ ] Tasca 3.7: Crear els tests automatitzats del resum amb la data fixada mitjançant `TASKS_APP_AVUI`, incloent-hi registre buit, fitxer inexistent i consulta sense modificació. Depèn de la Tasca 3.2. (Requisits RF-02, RF-17, RF-18, RF-19 i RF-26; escenaris GS-28, GS-29, GS-30 i GS-43)
 

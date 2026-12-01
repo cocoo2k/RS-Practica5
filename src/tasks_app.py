@@ -148,6 +148,20 @@ def main() -> None:
         desar_tasques(tasques)
         print(f"Tasca [ID: {tasca.id}] marcada com a completada")
     else:
+        if arguments.summary and (
+            arguments.subject is not None or arguments.keyword is not None
+        ):
+            print(
+                "L'opció --summary no es pot combinar amb --subject ni "
+                "--keyword."
+            )
+            sys.exit(1)
+        if arguments.subject is not None and not arguments.subject.strip():
+            print("El filtre --subject no pot estar buit.")
+            sys.exit(1)
+        if arguments.keyword is not None and not arguments.keyword.strip():
+            print("El filtre --keyword no pot estar buit.")
+            sys.exit(1)
         tasques = carregar_tasques()
         if arguments.summary:
             avui = obtenir_avui()
