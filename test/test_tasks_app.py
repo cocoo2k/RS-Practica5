@@ -550,3 +550,171 @@ def test_gs43_resum_no_modifica_el_fitxer(tmp_path: Path) -> None:
         "Urgents: 0\n"
     )
     assert fitxer.read_text(encoding="utf-8") == contingut_original
+
+
+def test_gs31_filtre_assignatura_ignora_majuscules(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-20"},
+        {"id": 2, "titol": "Examen", "assignatura": "SO",
+         "estat": "pendent", "data_limit": "2026-03-21"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_text(encoding="utf-8")
+
+    resultat = executar_cli(
+        tmp_path, "list", "--subject", "rs",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == "[1] Pràctica 1 (RS) - estat: pendent\n"
+    assert fitxer.read_text(encoding="utf-8") == contingut_original
+
+
+def test_gs32_filtre_assignatura_sense_coincidencies(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-20"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_text(encoding="utf-8")
+
+    resultat = executar_cli(
+        tmp_path, "list", "--subject", "R",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == (
+        "No s'han trobat tasques amb els filtres indicats.\n"
+    )
+    assert fitxer.read_text(encoding="utf-8") == contingut_original
+
+
+def test_gs33_filtre_keyword_parcial_i_accents(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-20"},
+        {"id": 2, "titol": "Examen parcial", "assignatura": "SO",
+         "estat": "pendent", "data_limit": "2026-03-21"},
+        {"id": 3, "titol": "Pràctica 2", "assignatura": "BD",
+         "estat": "pendent", "data_limit": "2026-03-22"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_text(encoding="utf-8")
+
+    resultat = executar_cli(
+        tmp_path, "list", "--keyword", "ÀCTIC",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == (
+        "[1] Pràctica 1 (RS) - estat: pendent\n"
+        "[3] Pràctica 2 (BD) - estat: pendent\n"
+    )
+    assert fitxer.read_text(encoding="utf-8") == contingut_original
+
+
+def test_gs34_filtre_keyword_sense_coincidencies(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-20"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_text(encoding="utf-8")
+
+    resultat = executar_cli(
+        tmp_path, "list", "--keyword", "projecte",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == (
+        "No s'han trobat tasques amb els filtres indicats.\n"
+    )
+    assert fitxer.read_text(encoding="utf-8") == contingut_original
+
+
+def test_gs35_combinacio_filtres_semantica_and(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-20"},
+        {"id": 2, "titol": "Examen parcial", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-21"},
+        {"id": 3, "titol": "Pràctica 2", "assignatura": "SO",
+         "estat": "pendent", "data_limit": "2026-03-22"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_text(encoding="utf-8")
+
+    resultat = executar_cli(
+        tmp_path, "list", "--subject", "rs", "--keyword", "pràctica",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == "[1] Pràctica 1 (RS) - estat: pendent\n"
+    assert fitxer.read_text(encoding="utf-8") == contingut_original
+
+
+def test_gs36_combinacio_filtres_sense_coincidencies(tmp_path: Path) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-20"},
+        {"id": 2, "titol": "Examen parcial", "assignatura": "SO",
+         "estat": "pendent", "data_limit": "2026-03-21"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_text(encoding="utf-8")
+
+    resultat = executar_cli(
+        tmp_path, "list", "--subject", "RS", "--keyword", "examen",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == (
+        "No s'han trobat tasques amb els filtres indicats.\n"
+    )
+    assert fitxer.read_text(encoding="utf-8") == contingut_original
+
+
+def test_gs41_filtre_amb_fitxer_inexistent(tmp_path: Path) -> None:
+    fitxer = tmp_path / "data" / "tasks.json"
+    assert not fitxer.exists()
+
+    resultat = executar_cli(
+        tmp_path, "list", "--subject", "RS",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == (
+        "No s'han trobat tasques amb els filtres indicats.\n"
+    )
+    assert fitxer.exists()
+    assert llegir_registres(tmp_path) == []
+
+
+def test_gs42_filtres_conserven_format_ordre_i_indicadors(
+    tmp_path: Path,
+) -> None:
+    escriure_registres(tmp_path, [
+        {"id": 1, "titol": "Pràctica 1", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-09"},
+        {"id": 2, "titol": "Pràctica 2", "assignatura": "RS",
+         "estat": "pendent", "data_limit": "2026-03-16"},
+        {"id": 3, "titol": "Examen parcial", "assignatura": "SO",
+         "estat": "pendent", "data_limit": "2026-03-09"},
+        {"id": 4, "titol": "Pràctica 3", "assignatura": "RS",
+         "estat": "completada", "data_limit": "2026-03-01"},
+    ])
+    fitxer = tmp_path / "data" / "tasks.json"
+    contingut_original = fitxer.read_text(encoding="utf-8")
+
+    resultat = executar_cli(
+        tmp_path, "list", "--subject", "rs",
+        env_extra={"TASKS_APP_AVUI": "2026-03-10"},
+    )
+
+    assert resultat.stdout == (
+        "[1] Pràctica 1 (RS) - estat: pendent - CADUCADA\n"
+        "[2] Pràctica 2 (RS) - estat: pendent - URGENT\n"
+        "[4] Pràctica 3 (RS) - estat: completada\n"
+    )
+    assert fitxer.read_text(encoding="utf-8") == contingut_original
