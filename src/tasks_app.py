@@ -76,6 +76,10 @@ def main() -> None:
         "--subject", required=False,
         help="Filtra les tasques per assignatura."
     )
+    llistar.add_argument(
+        "--keyword", required=False,
+        help="Filtra les tasques per paraula clau del títol."
+    )
     editar = subcomandes.add_parser("edit", help="Modifica una tasca existent.")
     editar.add_argument("--id", required=True, type=int, help="ID de la tasca.")
     editar.add_argument("--title", required=False, help="Nou títol.")
@@ -159,6 +163,12 @@ def main() -> None:
                 tasques = [
                     tasca for tasca in tasques
                     if tasca.assignatura.casefold() == assignatura
+                ]
+            if arguments.keyword is not None:
+                paraula = arguments.keyword.casefold()
+                tasques = [
+                    tasca for tasca in tasques
+                    if paraula in tasca.titol.casefold()
                 ]
             if not tasques:
                 print("Registre de tasques buit.")
